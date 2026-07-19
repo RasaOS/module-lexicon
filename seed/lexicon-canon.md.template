@@ -1,0 +1,71 @@
+# Lexicon Canon — project adapter seam
+
+This is the **one file `rasa.module.lexicon` does not decide for you.** It holds the
+`field` facet (and a couple of shared knobs) that vary per project. It is
+**project-owned**: seeded once at install and never overwritten on Element upgrade.
+Fill it in.
+
+The portable discipline (the slug-native term node, the definition/distinction
+model, senses, sourcing) lives in `.claude/lexicon-rules.md` and refreshes on
+upgrade. `/term` **warns** (never blocks) on an undeclared `field` — a lexicon never
+hard-stops the researcher mid-authoring. The only hard-stop is graduation (§4).
+
+---
+
+## 1. `lexicon_root`
+
+Where term files and `INDEX.md` live, relative to the project root.
+
+    lexicon_root: lexicon/
+
+<!-- Default `lexicon/`. -->
+
+---
+
+## 2. `fields` — the subject-field facet
+
+The controlled list of subject fields a term can belong to (`field:` in a term's
+frontmatter). Groups the INDEX. `/term` **warns** on an undeclared field — it does
+not refuse the term.
+
+    fields:
+      # - archaeology
+      # - geology
+      # - architecture
+      # - history
+
+<!-- Keep the list to real subject areas that group your terms; a field is coarse
+     (archaeology), a tag is fine-grained (megalithic). Add a field here to silence
+     the warning; an undeclared field is authored anyway. -->
+
+---
+
+## 3. `tags` — the SHARED tag taxonomy
+
+The controlled vocabulary of tags. **On co-mount with `rasa.module.research` /
+`rasa.module.theory`, this is ONE taxonomy across all three seams — never three.**
+Point at the same list the research seam uses.
+
+    tags:
+      # - <tag>            # <one-line meaning>
+
+<!-- If research/theory are mounted, use their `tags:` list verbatim; a term, a
+     topic, and a theory that share a subject should share a tag. -->
+
+---
+
+## 4. `promotion_target` — where a settled term graduates (optional)
+
+The **one graduation hard-stop.** When a well-tended term becomes durable reference
+material, it may graduate into the project's canonical layer. Name that target here;
+leave empty to keep terms in `lexicon/`.
+
+    promotion_target:
+      # kind:   <domain-content | notes-decision | canon | other>
+      # path:   <where it lands, e.g. content/glossary/, notes/DECISIONS.md, canon/…>
+
+    promotion_criteria:
+      # - <your project's bar for graduating a term>
+
+<!-- Example (this workspace): graduation to canon requires an open canon task first
+     — encode that hard-gate here. Leave both empty at v0.1 if terms stay in-corpus. -->

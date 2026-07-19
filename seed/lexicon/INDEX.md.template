@@ -1,0 +1,36 @@
+# Lexicon Index
+
+The roster of every term in this project's controlled vocabulary, provided by
+`rasa.module.lexicon`. Each term is one file `lexicon/<slug>.md` (the slug is the
+id; cite it `[[slug]]`).
+
+- The rules that govern terms live in **`.claude/lexicon-rules.md`**.
+- The per-project `field` facet is **`.claude/lexicon-canon.md`**.
+- `/term` maintains the roster below; `/term lint` reports health.
+
+A plain **alphabetical-by-slug rollup** (a term's frontmatter is the source of
+truth). Not a dashboard, no generated artifact.
+
+## Terms
+
+<!-- One row per term, alphabetical by slug. /term new adds a row. -->
+
+| Term | Slug | Field | Status | Gloss |
+|------|------|-------|--------|-------|
+| _(none yet — `/term new "<Term>"` to add one)_ | | | | |
+
+## Status legend
+
+`draft` → `active` · `provisional` · `deprecated` (→ `## Superseded by [[…]]`)
+
+- **draft** — stated, not yet sourced/distinguished.
+- **active** — sourced definition + at least one distinction.
+- **provisional** — in use but the definition is unsettled (a candidate for a
+  research topic).
+- **deprecated** — superseded; kept, never deleted, points to the current term.
+
+## Senses
+
+A word with more than one meaning splits into sense-qualified slugs
+(`monolith-geology`, `monolith-architecture`) plus a two-line disambiguation stub at
+the bare word (`monolith`). Cite the sense you mean.

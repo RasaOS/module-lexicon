@@ -1,0 +1,110 @@
+{
+  "$schema": "https://rasa-os.github.io/schema/rasa.schema.v1.json",
+  "contract_version": "1.3.0",
+  "name": "rasa.module.lexicon",
+  "version": "0.1.0",
+  "kind": "module",
+  "aliases": [
+    "module-lexicon"
+  ],
+  "description": "Portable controlled SUBJECT vocabulary, mountable into any domain or orchestrator. A slug-native glossary whose whole value is precise, sourced DISTINCTIONS between confusable terms (megalith vs monolith vs obelisk vs erratic-boulder). The third slug-native sibling of rasa.module.research and rasa.module.theory (NOT a numeric-id catalog): a term's identity IS its slug — the filename is the slug, and it is cited [[megalith]], never a minted id. One flat markdown file per SENSE under lexicon/<slug>.md. Two body sections are load-bearing: `## Definition` (one preferred meaning, genus + differentia, sourced inline [src-NNNN]) and `## Distinctions` (the payload — one `### vs [[neighbor]]` per confusable, each NAMING its axis, with a prose differentia). A distinction is a [[wikilink]] whose contrast-ness is carried by the section it sits under; there is NO typed contrasts:/broader: frontmatter edge (relations are stated in prose, the fleet norm). Polysemy splits into sense-qualified nodes (monolith-geology, monolith-architecture) with a disambiguation stub; rival definitions of one sense coexist as `## Sense N` blocks; deprecation is `status: deprecated` + a `## Superseded by [[…]]` section. A definition draws authority from the corpus-wide src-NNNN / lib-NNNNNN registry (a scalar join key). Authored as you research via /term — NO bulk ingest, NO executable code, NO bibliography. requires.elements[] empty; all sibling coupling soft. Ships zero terms.",
+  "source": {
+    "repo": "https://github.com/RasaOS/module-lexicon",
+    "branch": "main"
+  },
+  "tier": "Pro",
+  "capabilities": [
+    "lexicon.author",
+    "lexicon.distinguish",
+    "lexicon.index"
+  ],
+  "permissions": [
+    "fs:read",
+    "fs:write"
+  ],
+  "requires": {
+    "parent_kind": [
+      "domain",
+      "tenant"
+    ]
+  },
+  "rasa": {
+    "role": "L1-mountable-capability",
+    "shape_pattern": "toolkit",
+    "note": "Greenfield module, author-requested (2026-07-18); the controlled subject vocabulary of the corpus. SLUG-NATIVE (the third sibling of research/theory, NOT a numeric-id catalog like atlas/library): a term's identity IS its slug — no minted id at all (unlike research's RT- / theory's TH-), because a term is always cited by name [[slug]]. Theory-shaped (spine + /term skill + template) — NO Python, NO converters, NO round-trip fixture: the atlas/library Python exists only for lossless bulk conversion of external rows, and a lexicon has no external corpus to ingest (it is AUTHORED as you research). Design decisions locked (four-design/two-judge review): (1) slug is the only identity; filename == slug == [[link]] target; INDEX orders alphabetically by slug; flat, not sharded (a glossary's affordance is browse-by-name; frozen escape hatch if a deployment outgrows flat is a hash-prefix bucket on the slug, never the first letter, never a mutable field). (2) The node is the SENSE, not the word: polysemy splits into sense-qualified slugs (monolith-geology/monolith-architecture) + a disambiguation stub once >=2 senses exist; rival definitions of ONE sense coexist as `## Sense N` blocks; deprecation is `status: deprecated` + a `## Superseded by [[…]]` section. (3) The DISTINCTION is the payload: `## Distinctions` holds one `### vs [[neighbor]]` per confusable, each NAMING its axis (cardinality, degree-of-working, provenance...) with a sourced prose differentia. The [[wikilink]] IS the graph edge (research's /xref back-references it); the contrast TYPE is carried by the section, never a typed frontmatter edge — a typed contrasts:/broader: array records only THAT two terms are confusable, never HOW, and is the skos:related mistake. `related:` is the fleet-native UNTYPED Layer-3 slug mirror of the prose links, reconciled by /xref. (4) A definition is genus+differentia and cites the corpus-wide src-NNNN/lib-NNNNNN registry (a scalar join key, the same bridge the proverbs domain + module.library own); the lexicon carries NO reliability (a src property) and mints no source id. (5) /term ships at v0.1 (authoring IS the ask), warns-never-blocks mid-authoring (a slug-native module never hard-stops the researcher; the only hard-stop is graduation/promotion via the seam). Four term-health-checks (slug-collides-with-a-topic/theory -> error; one-sided distinction; missing sense-stub; unsourced definition -> warn) ship as the /term lint operation (report-don't-auto-fix), NOT a bin/check-shape — the shipped content carries no Python (the only Python is the fleet-standard bin/check-manifest primitive). (6) module.catalog stays deferred and NUMERIC-ID-scoped only (atlas/library/minerals) — lexicon is the slug-native family and REMOVES extraction pressure rather than adding a consumer; requires.elements[] stays empty. (7) The cadence clock over a contested definition's currency, the longitudinal sweep, and the project's tag/field taxonomy are the consuming domain's overlay (rasa.domain.proverbs), never the module's. permissions drops shell:exec (honest — no code execs). contract_version stays 1.3.0 (authored to canon v1.4.0 rules, declaring the last LOCKED contract like the fleet; migration is a coordinated bin/lock-sequence).",
+    "identity": {
+      "one_liner": "A controlled subject vocabulary — precise, sourced, distinction-first term definitions the whole corpus links by name",
+      "role": "module",
+      "subject": "subject-term definition + distinction (a controlled vocabulary)",
+      "goal": "give every site, finding, and theory one sourced, distinction-bearing definition to link [[term]] — so the corpus always knows exactly what a thing is called and how it differs from its near-neighbours"
+    }
+  },
+  "element": {
+    "description": "Element-owned lexicon files mirrored into the install target's .claude/ per canon ELEMENT_CONTRACT.md §7. Refreshed on Element upgrade. The field seam and the live term corpus are NOT here — they are project-owned (see seed.files).",
+    "files": [
+      {
+        "from": "content/lexicon-rules.md",
+        "to": ".claude/lexicon-rules.md",
+        "policy": "file-replace",
+        "note": "The portable lexicon spine: the slug-native term node (id == slug, one file per sense, flat), the load-bearing `## Definition` (genus+differentia, sourced) + `## Distinctions` (`### vs [[neighbor]]`, axis-named prose) sections, the distinction-is-a-wikilink-never-a-typed-edge rule, senses/synonyms/deprecation, the sourcing join into the corpus registry, the term-vs-topic + subject-vs-method boundaries, the INDEX-as-alphabetical-rollup convention, and the four /term lint health-checks. Element-owned; refreshed on upgrade. References .claude/lexicon-canon.md for the per-project field facet; hardcodes none of it. Distinct filename (lexicon-rules.md) so it never collides with research-rules.md / theory-rules.md / atlas-rules.md / library-rules.md / proverbs-rules.md on co-mount."
+      },
+      {
+        "from": "content/lexicon-template/",
+        "to": ".claude/lexicon-template/",
+        "policy": "directory-mirror",
+        "note": "The single-file per-term skeleton (term.md) that /term new instantiates into lexicon/<slug>.md, with {{TERM}}/{{SLUG}}/{{TODAY}} placeholders. Element-owned; refreshed on upgrade."
+      },
+      {
+        "from": "content/skills/",
+        "to": ".claude/skills/",
+        "policy": "directory-mirror",
+        "note": "The /term authoring driver (new / contrast / also / list / deprecate / lint) — markdown-only, no executable code — plus the inherited house skills /sync, /promote, /whoami (byte-identical to the sibling modules). Element-owned; refreshed on upgrade."
+      },
+      {
+        "from": "content/README.md",
+        "to": "content/README.md",
+        "policy": "opt-in",
+        "note": "Describes what this module ships and how it installs. Author-time doc; not installed into consumer projects."
+      },
+      {
+        "from": "content/BUILD_PLAN.md",
+        "to": "content/BUILD_PLAN.md",
+        "policy": "opt-in",
+        "note": "The v0.1.0 specification + design record (slug-native vs numeric families, the distinction-as-prose model, senses/deprecation, why no Python, the deferred catalog base, the version plan). Author-time doc; not installed into consumer projects."
+      }
+    ]
+  },
+  "seed": {
+    "description": "One-time, project-owned files copied at install only (skip-if-exists), per canon ELEMENT_CONTRACT.md §7. These belong to the consuming project after install and are never overwritten on Element upgrade — the field seam and the live index.",
+    "files": [
+      {
+        "from": "seed/lexicon-canon.md.template",
+        "to": ".claude/lexicon-canon.md",
+        "policy": "skip-if-exists",
+        "note": "The per-project adapter seam — the controlled `field` facet (archaeology/geology/…) that groups the INDEX, the shared tag taxonomy (ONE across the research/theory/lexicon seams, never three), the lexicon root, and an optional promotion_target/promotion_criteria (the graduation hard-stop). Project-owned; /term WARNS (never blocks authoring) on an undeclared field. Ships placeholder-free with commented examples."
+      },
+      {
+        "from": "seed/lexicon/INDEX.md.template",
+        "to": "lexicon/INDEX.md",
+        "policy": "skip-if-exists",
+        "note": "The term index — a plain frontmatter rollup, alphabetical by slug (term · field · status · one-line gloss). NOT a dashboard, no generated artifact. Project-owned; seeding this file also creates the lexicon/ corpus root."
+      },
+      {
+        "from": "seed/rasa.lock.json.template",
+        "to": ".claude/rasa.lock.json",
+        "policy": "init-only-with-sha",
+        "note": "Stamped with the Element HEAD commit SHA at init time. Lockfile shape per canon Spec §6 (Connection Contract). When co-installed under a parent that also stamps a lockfile, the parent's is authoritative (single-writer-per-path, Lock L-004). Substitutes {{ELEMENT_NAME}}, {{ELEMENT_KIND}}, {{ELEMENT_VERSION}}, {{ELEMENT_REPO}}, {{ELEMENT_BRANCH}}, {{ELEMENT_SHA}}, {{TODAY}} via bin/init."
+      },
+      {
+        "from": "seed/rasa-deployment.md.template",
+        "to": ".claude/rasa-deployment.md",
+        "policy": "skip-if-exists",
+        "note": "The DEPLOYMENT identity layer (SA-025) — project-owned; what this project is, for whom, on what platform. bin/init generates the element layer (.claude/rasa-identity.md) from rasa.identity every install."
+      }
+    ]
+  },
+  "scaffold": {
+    "description": "Empty directories created at init by the declarative installer. The lexicon/ root ships via the seeded INDEX.md; per-term files are created on demand by /term new. So this stays empty (bin/init does not implement scaffold.directories).",
+    "directories": []
+  }
+}
